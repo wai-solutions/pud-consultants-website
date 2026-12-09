@@ -1423,3 +1423,11 @@ footer.f3 h2.f3-h{font-family:var(--sans);font-size:13px;font-weight:600;color:#
 .sdgs .sdg-un:hover{color:#161616;text-decoration:underline}
 .sdgs li{display:flex;flex-direction:column}
 .sdgs .pud{margin-top:auto}
+
+/* News bar (Dec 2026): always visible at the top, the whole bar is a link, the header sits under it */
+.welcome{position:fixed!important;top:0;left:0;right:0;z-index:70;cursor:pointer;padding-right:var(--gut)!important}
+.welcome .w-x{display:none!important}
+.welcome a::after{content:"";position:absolute;inset:0}
+.welcome:hover{filter:brightness(1.06)}
+.nav{transform:translate3d(0,var(--banner-h,0px),0)!important}
+@media(min-width:1181px) and (max-width:1380px){.nav li a{padding:9px 7px;font-size:14px}.nav>.in{gap:18px}}

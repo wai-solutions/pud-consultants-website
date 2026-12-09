@@ -236,7 +236,7 @@ WEB = {'@context': 'https://schema.org', '@type': 'WebSite', '@id': BASE + '/#si
 
 # CT-002: the home hero uses the counts the site can show (countries and documented projects)
 AMR = load('data/amr.public.json', {})
-NAV = [('about.html', 'About'), ('projects.html', 'Projects'), ('60-years.html', '60 years'), ('people.html', 'Leadership'), ('partners.html', 'Partners'), ('sustainability.html', 'Sustainability'), ('insights.html', 'Insights'), ('contact.html', 'Contact')]
+NAV = [('about.html', 'About'), ('projects.html', 'Projects'), ('60-years.html', '60 years'), ('people.html', 'Leadership'), ('partners.html', 'Partners'), ('sustainability.html', 'Sustainability'), ('insights.html', 'Insights'), ('news.html', 'News &amp; events'), ('contact.html', 'Contact')]
 CHAPTERS = [('index.html', 'Home', 'Back to the start'), ('60-years.html', 'The 60-year story', 'Six decades of work'), ('people.html', 'Leadership', 'The founder and the practice'), ('projects.html', 'The work', 'Every project on one map'),
             ('about.html', 'Who we are', 'About, expertise and values'), ('partners.html', 'Who we plan with', 'Clients and partners'), ('contact.html', 'Talk to us', 'Five offices')]
 
@@ -308,7 +308,7 @@ def footer(R):
             '<div class="f3-soc"><a href="https://www.linkedin.com/company/pud-consultants" target="_blank" rel="noopener" aria-label="PUD Consultants on LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.2 21 14.5V21h-4v-5.8c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1V21H9z"/></svg></a><a class="btn red" href="%scontact.html">Talk to us</a></div></div>'
             '<div><h2 class="f3-h">Work</h2><a href="%sprojects.html">Projects</a><a href="%sprojects.html#atlas">The 60-year map</a><a href="%sabout.html#expertise">Expertise</a><a href="%sinsights.html">Insights</a><a href="' + R + 'destinations/red-sea.html">Red Sea destinations</a></div>'
             '<div class="f3-sv"><h2 class="f3-h">Services</h2>%s</div>'
-            '<div><h2 class="f3-h">Company</h2><a href="%sabout.html">About</a><a href="%ssustainability.html">Sustainability</a><a href="%s60-years.html">60 Years</a><a href="%sabdallah-attia.html">Founder: Prof. Dr. Abdallah Attia</a><a href="%samr-attia.html">Prof. Dr. Amr Attia</a><a href="%spartners.html">Partners</a><a href="' + R + 'clients.html">Clients</a><a href="' + R + 'awards.html">Awards</a><a href="' + R + 'news.html">News and events</a></div>'
+            '<div><h2 class="f3-h">Company</h2><a href="' + R + 'news.html">News &amp; events</a><a href="%sabout.html">About</a><a href="%ssustainability.html">Sustainability</a><a href="%s60-years.html">60 Years</a><a href="%sabdallah-attia.html">Founder: Prof. Dr. Abdallah Attia</a><a href="%samr-attia.html">Prof. Dr. Amr Attia</a><a href="%spartners.html">Partners</a><a href="' + R + 'clients.html">Clients</a><a href="' + R + 'awards.html">Awards</a></div>'
             '<div><h2 class="f3-h">Connect</h2><a href="%scontact.html">Contact</a><a href="mailto:info@pudconsultants.com">info@pudconsultants.com</a><a href="%sfaq.html">FAQ</a><a href="' + R + 'privacy.html">Privacy</a><a href="' + R + 'accessibility.html">Accessibility</a><a href="tel:+201001981111">Cairo +20 100 198 1111</a><a href="tel:+966540398178">Riyadh +966 540 39 8178</a><a href="tel:+971509298178">Dubai +971 509 29 8178</a></div>'
             '</div><div class="fine"><span>&copy; 2026 PUD Consultants. All rights reserved.</span><span>60 Years of Shaping Sustainable Cities · 1966 to 2026</span></div></div></footer>') % (R, R, R, R, R, R, R, SV, R, R, R, R, R, R, R, R)
 
@@ -331,14 +331,12 @@ def chapter(i, R=''):
     return '<nav class="chapter" aria-label="Story chapters"><div class="wrap"><div class="dots" aria-hidden="true">%s</div><div class="row">%s%s</div></div></nav>' % (dots, a, b)
 
 def welcome_strip(R=''):
-    # CT-021 / G11: the announcement changes by date; the script keeps only the one that is current
+    # CT-021 / G11: the news bar is always on (sticky, the whole bar links to news). The script keeps only the notice that is current.
+    later = '<div class="welcome" data-from="2026-12-15" hidden>News and events: Prof. Dr. Amr Attia and PUD Consultants on the world&#8217;s stages, from Cairo to Almaty. <a href="%snews.html">See all news and events</a></div>' % R
     import datetime as _d
-    today = _d.date.today().isoformat()
-    if today <= '2026-11-25':
-        return '<div class="welcome" data-until="2026-11-25">Prof. Dr. Amr Attia speaks at SHARE Kazakhstan in Almaty on 24 and 25 November. <a href="%samr-attia.html#on-stage">Read his profile</a></div><div class="welcome" data-from="2026-11-26" data-until="2026-12-14" hidden>Prof. Dr. Amr Attia is Board Chairman of SHARE Egypt 2026, at the Grand Egyptian Museum on 13 and 14 December. <a href="%snews.html">News and events</a></div>' % (R, R)
-    if today <= '2026-12-14':
-        return '<div class="welcome" data-until="2026-12-14">Prof. Dr. Amr Attia is Board Chairman of SHARE Egypt 2026, at the Grand Egyptian Museum on 13 and 14 December. <a href="%snews.html">News and events</a></div>' % R
-    return ''
+    if _d.date.today().isoformat() <= '2026-12-14':
+        return '<div class="welcome" data-until="2026-12-14">Prof. Dr. Amr Attia is Board Chairman of SHARE Egypt 2026, at the Grand Egyptian Museum on 13 and 14 December. <a href="%snews.html">News and events</a></div>' % R + later
+    return later.replace(' hidden', '')
 
 def cta(R='', text='Talk to us', head='Have a site, a district or a destination to plan?'):
     return '<section class="sec ctaband"><div class="wrap"><h2 class="h-l">%s</h2><p style="margin-top:22px"><a class="btn red" href="%scontact.html">%s</a> <a class="btn ghost" href="%sprojects.html">See our work</a></p></div></section>' % (E(head), R, text, R)
