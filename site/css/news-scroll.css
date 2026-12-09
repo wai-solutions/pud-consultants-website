@@ -30,7 +30,7 @@
   -webkit-mask-size:auto var(--mh,68vh);mask-size:auto var(--mh,68vh);
   -webkit-mask-position:50% var(--my,16vh);mask-position:50% var(--my,16vh);will-change:mask-size}
 .nw-white{background:#fff}
-.nw-photo{background:#000 url(../assets/news/grand-egyptian-museum-giza.jpg) 45% 50%/cover no-repeat;opacity:0}
+.nw-photo{background:#000 url(../assets/news/grand-egyptian-museum-giza-1600.webp) 45% 50%/cover no-repeat;opacity:0}
 .nw-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 30%,rgba(0,0,0,.25) 55%,rgba(0,0,0,.88));opacity:var(--shade,0)}
 .nw-h1{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:calc(var(--lw,21vh) + 6vw);margin:0;pointer-events:none;
   font:700 clamp(44px,6.6vw,124px)/.9 var(--serif);text-transform:uppercase;letter-spacing:.005em;color:#f3f3f3}
@@ -124,7 +124,9 @@
 .nw-st-s{color:#bdbdbd;font-size:16px;margin:0 0 20px}
 .nw-cdl{margin:-4px 0 18px;font-size:14px;color:var(--nw-mute)}
 .nw-cdl b{font:700 26px/1 var(--serif);color:var(--nw-red);font-variant-numeric:tabular-nums;margin-left:4px}
-.nw-st-ph{position:relative;margin:0;aspect-ratio:4/3;overflow:hidden;border-radius:3px;background:#0b0b0b}
+.nw-st-ph{position:relative;margin:0;aspect-ratio:4/3;overflow:hidden;border-radius:3px;background:#0b0b0b center/cover no-repeat}
+.nw-st-ph.fit{background-size:contain}
+.nw-st-ph img{z-index:1}
 .nw-st-ph img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover}
 .nw-st-ph.fit img{top:0;height:100%;object-fit:contain}
 .nw-st-ph.none{display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(20px,3vw,40px);border:1px solid var(--nw-line);background:linear-gradient(135deg,#111,#000)}
