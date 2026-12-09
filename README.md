@@ -30,3 +30,10 @@ The launch build in `site-prod/` is the same as the `site/` folder in this repos
 ## Rights
 
 All text, images, logos, footage and project material belong to PUD Consultants and its named partners. All rights reserved. The code in `source/src` is shared so PUD's team and developers can maintain the site.
+
+## News and events page
+
+`site/news.html` is an immersive scroll page (Dec 2026). `news_page()` in `src/build.py` builds it from `src/news/`:
+`body.html` (content; the "All news" rows come from `NEWS` in build.py), `schema.json` (Event, ItemList and FAQPage data),
+`description.txt`, `news-scroll.css`, `news-scroll.js` and GSAP 3.13 in `vendor/`. Images are in `assets/news/`.
+To add a stage, copy one `<section class="nw-st">` in body.html, add its event to schema.json and a row to `NEWS`.

@@ -247,7 +247,7 @@ def fit(*c):
 
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; "
        "connect-src 'self' https://formsubmit.co; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co")
-def page(path, title, body, desc='', active='', schema=None, og_img=None, data=None, body_cls='', head_extra='', ms=None, noindex=False, og_type='website', og_alt=None):
+def page(path, title, body, desc='', active='', schema=None, og_img=None, data=None, body_cls='', head_extra='', ms=None, noindex=False, og_type='website', og_alt=None, tail=''):
     R = '../' * path.count('/')
     if path != '404.html': body = welcome_strip(R) + body
     d = sclip(desc or 'PUD Consultants: urban planning, master planning and sustainable development consultants since 1966, with offices in Cairo, Riyadh and Dubai.')
@@ -271,8 +271,8 @@ def page(path, title, body, desc='', active='', schema=None, og_img=None, data=N
             '<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><link rel="preload" href="%sfonts/antonio-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="%sfonts/roboto-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="%scss/style.css?v=__V__">%s%s</head>'
             '<body class="%s"><a class="skip" href="#main">Skip to content</a><header class="nav"><div class="wrap in"><a class="brand" href="%sindex.html" aria-label="PUD Consultants, home"><img src="%sassets/logo-mark.png" alt="PUD Consultants logo" width="25" height="40"><span><b>PUD Consultants</b><small>PLANNING &amp; URBAN DEVELOPMENT</small></span></a>'
             '<nav aria-label="Main"><ul>%s</ul></nav><a class="btn red film" href="%scontact.html">Talk to us</a><button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div></header>'
-            '<main id="main">%s</main>%s%s<script type="module" src="%sjs/app.js?v=__V__"></script></body></html>') % (
-        E(title), E(d), robots, url, E(title), E(d), url, og, E(title), E(d), og, R, R, R, sch, head_extra, body_cls, R, R, lis, R, body, footer(R), dat, R)
+            '<main id="main">%s</main>%s%s<script type="module" src="%sjs/app.js?v=__V__"></script>%s</body></html>') % (
+        E(title), E(d), robots, url, E(title), E(d), url, og, E(title), E(d), og, R, R, R, sch, head_extra, body_cls, R, R, lis, R, body, footer(R), dat, R, tail)
 
 # ---- v6: green #003737 touches for sustainability mentions and topics ----
 ECO_SLUG = re.compile(r'(services|insights|destinations)/[^"]*(sustainab|environment|red-sea)|^(\.\./)?sustainability\.html')
@@ -759,17 +759,29 @@ def simple_page(path, kicker, h1, lede, inner, title, desc, schema_extra=None):
             '<section class="sec" style="padding-top:30px"><div class="wrap narrow">%s</div></section>') % (E(kicker), h1, ('<p class="lede" style="max-width:56ch">%s</p>' % lede) if lede else '', inner)
     return page(path, title, body, desc, '', schema=[crumbs([('Home', ''), (kicker, path)])] + (schema_extra or []))
 
-NEWS = [  # G11: dated items, each with its public source
- ('13 and 14 December 2026', 'SHARE Egypt 2026 at the Grand Egyptian Museum', 'Prof. Dr. Amr Attia is Board Chairman of SHARE Egypt, the first SHARE forum in Africa, held at the Grand Egyptian Museum in Giza.', 'https://shareegypt2026forum.sched.com', 'amr-attia.html#on-stage'),
- ('24 and 25 November 2026', 'SHARE Kazakhstan 2026, Almaty', 'Prof. Dr. Amr Attia was a panellist in the Master Debate on high-rise buildings in Almaty on 24 November and spoke on Day 2 on 25 November.', 'https://sharekazakshtan2026forum.sched.com/speaker/amr.attia', 'amr-attia.html#on-stage'),
- ('September 2026', 'SHARE Georgia 2026, Tbilisi', 'Prof. Dr. Amr Attia spoke at SHARE Georgia in Tbilisi.', None, 'amr-attia.html#on-stage'),
+NEWS = [  # G11: dated items, newest first, each with its public source. NEWS[:3] also feeds the home page.
+ ('13 and 14 December 2026', 'SHARE Egypt 2026 at the Grand Egyptian Museum', 'Prof. Dr. Amr Attia is Board Chairman of SHARE Egypt, the first SHARE forum in Africa.', 'https://shareegypt2026forum.sched.com', 'news.html#giza'),
+ ('24 and 25 November 2026', 'SHARE Kazakhstan 2026, Almaty', 'Master Debate on high-rise buildings on 24 November, and a talk on Day 2.', 'https://sharekazakshtan2026forum.sched.com/speaker/amr.attia', 'news.html#almaty'),
+ ('22 September 2026', 'SHARE Georgia 2026, Tbilisi', 'Keynote: Making a New Capital City Work.', None, 'news.html#tbilisi'),
+ ('31 March 2026', 'SHARE X Istanbul 2026', 'Prof. Dr. Amr Attia speaks at the International Conference for Advanced Architecture.', None, 'news.html#istanbul'),
  ('2026', 'Sixty years of PUD', 'PUD Consultants marks sixty years since Prof. Dr. Abdallah Attia founded the practice in Cairo in 1966.', None, '60-years.html'),
+ ('8 December 2025', 'SHARE Jeddah 2025', 'Prof. Dr. Amr Attia speaks at the first SHARE forum in Saudi Arabia.', None, 'news.html#jeddah'),
+ ('15 November 2025', 'Tourism Master Plan at the Giza Pyramids', 'Panel at Ain Shams University, Faculty of Engineering.', None, 'news.html#cairo'),
+ ('11 and 12 November 2025', 'SHARE Romania 2025, Bucharest', 'Prof. Dr. Amr Attia speaks at the International Architecture & Technology Forum.', None, 'news.html#bucharest'),
  ('2025', 'Jabal Thabeer park recognised', 'The Jabal Thabeer hillside park at Mina, Makkah, was first runner-up in Future Landscapes (Unbuilt) at the Landscape Middle East Awards.', None, 'projects/jabal-thabeer-park.html'),
+ ('11 to 14 November 2024', 'Cityscape Global 2024, Riyadh', 'Prof. Dr. Amr Attia speaks at The Future of Living.', None, 'news.html#riyadh'),
+ ('9 October 2023', 'Narrative PR Summit 2023, Soma Bay', 'Prof. Dr. Amr Attia moderates the panel on Nation Branding & Regional Integration.', None, 'news.html#somabay'),
 ]
+NEWS_ISO = {'13 and 14 December 2026': '2026-12-13', '24 and 25 November 2026': '2026-11-24', '22 September 2026': '2026-09-22', '31 March 2026': '2026-03-31', '2026': '2026', '8 December 2025': '2025-12-08', '15 November 2025': '2025-11-15', '11 and 12 November 2025': '2025-11-11', '2025': '2025', '11 to 14 November 2024': '2024-11-11', '9 October 2023': '2023-10-09'}
 def news_page():
-    items = ''.join('<li><b>%s</b><span><strong>%s</strong>. %s %s<a href="%s">Read more</a></span></li>' % (E(d), E(t), E(x), ('<a class="srcl" href="%s" target="_blank" rel="noopener">Programme</a> · ' % E(u)) if u else '', l) for d, t, x, u, l in NEWS)
-    return simple_page('news.html', 'News and events', 'News and events.', 'Where PUD and its people are speaking, and what has changed in the practice.', '<ul class="facts wide">%s</ul>' % items,
-                       'News and Events | PUD Consultants', 'News and events from PUD Consultants: SHARE Egypt 2026 at the Grand Egyptian Museum, SHARE Kazakhstan in Almaty, sixty years of the practice and recent recognition.')
+    # Immersive scroll page (Dec 2026). Body, styles, motion and structured data live in src/news/.
+    rows = ''.join('<li><a href="%s"><time datetime="%s">%s</time><span><b>%s</b><i>%s</i></span><em>&rarr;</em></a></li>' % (l.replace('news.html#', '#'), NEWS_ISO.get(d, d), E(d), E(t), E(x)) for d, t, x, u, l in NEWS)
+    body = open('src/news/body.html', encoding='utf-8').read().split('-->', 1)[1].replace('<!--NEWS-ROWS-->', rows)
+    extra = json.load(open('src/news/schema.json', encoding='utf-8'))
+    head = '<link rel="stylesheet" href="css/news-scroll.css?v=__V__"><link rel="preload" href="assets/news/pud-60-years-logo.png" as="image">'
+    tail = '<script src="js/news/gsap.min.js"></script><script src="js/news/ScrollTrigger.min.js"></script><script src="js/news/news-scroll.js?v=__V__"></script>'
+    return page('news.html', 'News and Events | PUD Consultants', body, open('src/news/description.txt').read().strip(), '',
+                schema=[crumbs([('Home', ''), ('News and events', 'news.html')])] + extra, body_cls='nw-page', head_extra=head, tail=tail)
 
 AWARDS = [  # G05: only items the site can show; PUD to add years and issuers for the rest
  ('1990', 'State Encouragement Prize in Architecture', 'Marina El Alamein', 'marina-el-alamein'),
@@ -1051,7 +1063,7 @@ def llms():
          '- Offices: Cairo (Sheikh Zayed City and Heliopolis), Riyadh (Diplomatic Quarter and Al Nakheel), Dubai (Palm Jumeirah)',
          '- Work: %d documented projects in %d countries, mostly Egypt and Saudi Arabia' % (len(PROJ), len(COUNTRIES)),
          '- Partners include WATG, AECOM Arabia, Gillespies, Systematica, Dar Al-Handasah', '',
-         '## Key pages', '- [Home](%s/)' % BASE, '- [60 years](%s/60-years.html)' % BASE, '- [Projects](%s/projects.html)' % BASE, '- [About](%s/about.html)' % BASE, '- [Sustainability](%s/sustainability.html)' % BASE, '- [People](%s/people.html)' % BASE, '- [Abdallah Attia, founder](%s/abdallah-attia.html)' % BASE, '- [Amr Attia](%s/amr-attia.html)' % BASE, '- [Partners](%s/partners.html)' % BASE, '- [FAQ](%s/faq.html)' % BASE, '- [Contact](%s/contact.html)' % BASE, '', '## Services']
+         '## Key pages', '- [Home](%s/)' % BASE, '- [60 years](%s/60-years.html)' % BASE, '- [Projects](%s/projects.html)' % BASE, '- [About](%s/about.html)' % BASE, '- [Sustainability](%s/sustainability.html)' % BASE, '- [People](%s/people.html)' % BASE, '- [Abdallah Attia, founder](%s/abdallah-attia.html)' % BASE, '- [Amr Attia](%s/amr-attia.html)' % BASE, '- [News and events](%s/news.html)' % BASE, '- [Partners](%s/partners.html)' % BASE, '- [FAQ](%s/faq.html)' % BASE, '- [Contact](%s/contact.html)' % BASE, '', '## News and events'] + ['- %s: %s. %s.' % (d, t, x.rstrip('.')) for d, t, x, u, l in NEWS] + ['', '## Services']
     L += ['- [%s](%s/services/%s.html): %s' % (s['name'], BASE, s['slug'], s['lead']) for s in SERVICES]
     L += ['', '## Guides'] + ['- [%s](%s/insights/%s.html): %s' % (a['h1'], BASE, a['slug'], a['lead']) for a in ARTICLES]
     L += ['', '## Countries'] + ['- [%s](%s/countries/%s.html): %d project%s' % (cname(c, True), BASE, cslug(c), len(ps), '' if len(ps) == 1 else 's') for c, ps in sorted(COUNTRIES.items(), key=lambda kv: -len(kv[1]))]
@@ -1232,6 +1244,9 @@ def main():
     if os.environ.get('OG'): og_image()  # needs macOS fonts; og.jpg is kept as committed
     css = open('src/fonts.css').read() if ex('src/fonts.css') else ''
     open(SITE + '/css/style.css', 'w').write(css + open('src/style.css').read())
+    shutil.copy('src/news/news-scroll.css', SITE + '/css/news-scroll.css')  # news page (immersive scroll)
+    os.makedirs(SITE + '/js/news', exist_ok=True)
+    for f in ('news-scroll.js', 'vendor/gsap.min.js', 'vendor/ScrollTrigger.min.js'): shutil.copy('src/news/' + f, SITE + '/js/news/' + os.path.basename(f))
     if os.path.exists(SITE + '/assets'): shutil.rmtree(SITE + '/assets')
     shutil.copytree('assets', SITE + '/assets', ignore=shutil.ignore_patterns('video'))
     shutil.copytree('fonts', SITE + '/fonts', dirs_exist_ok=True)
