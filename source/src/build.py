@@ -776,9 +776,9 @@ def news_page():
     rows = ''.join('<li><a href="%s"><time datetime="%s">%s</time><span><b>%s</b><i>%s</i></span><em>&rarr;</em></a></li>' % (l.replace('news.html#', '#'), NEWS_ISO.get(d, d), E(d), E(t), E(x)) for d, t, x, u, l in NEWS)
     body = open('src/news/body.html', encoding='utf-8').read().split('-->', 1)[1].replace('<!--NEWS-ROWS-->', rows)
     extra = json.load(open('src/news/schema.json', encoding='utf-8'))
-    head = '<link rel="stylesheet" href="css/news-scroll.css?v=__V__"><link rel="preload" href="assets/news/pud-60-years-logo.png" as="image">'
+    head = '<link rel="stylesheet" href="css/news-scroll.css?v=__V__"><link rel="preload" href="assets/news/pud-60-years-logo.png" as="image"><link rel="preload" href="assets/news/grand-egyptian-museum-giza-1600.webp" as="image">'
     tail = '<script src="js/news/gsap.min.js"></script><script src="js/news/ScrollTrigger.min.js"></script><script src="js/news/news-scroll.js?v=__V__"></script>'
-    return page('news.html', 'News and Events | PUD Consultants', body, open('src/news/description.txt').read().strip(), '',
+    return page('news.html', 'News and Events | PUD Consultants', body, open('src/news/description.txt').read().strip(), 'news.html',
                 schema=[crumbs([('Home', ''), ('News and events', 'news.html')])] + extra, body_cls='nw-page', head_extra=head, tail=tail)
 
 AWARDS = [  # G05: only items the site can show; PUD to add years and issuers for the rest
