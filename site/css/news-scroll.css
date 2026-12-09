@@ -1,0 +1,185 @@
+/* PUD Consultants · News and events — immersive scroll layer
+   Built on the site's own tokens from css/style.css:
+   --ink #000, --ink3 #161616, --paper #f3f3f3, --red #EF4223 / --red-fill #d93a1c,
+   --serif Antonio (display, uppercase), --sans Roboto, --wrap 1320px, --gut.
+   Everything is scoped under .nw so it cannot leak into the rest of the site. */
+
+.nw{--nw-red:var(--red,#EF4223);--nw-mute:#a2a2a2;--nw-line:rgba(255,255,255,.12);--nw-ar:.3093;color:#f3f3f3}
+.nw *{min-width:0}
+.nw .wrap{padding-inline:max(24px,var(--gut))}
+.nw-city{max-width:100%;overflow:visible}
+.nw img{display:block;max-width:100%;height:auto}  /* keep photos in proportion: width/height attributes never stretch them */
+.nw figure{margin:0}
+.nw-k{font:500 13px/1.4 var(--sans);letter-spacing:.04em;color:var(--nw-mute);margin:0 0 14px}
+.nw-k em{font-style:normal;color:var(--nw-red);font-weight:700}
+.nw-h2{font-family:var(--serif);font-weight:700;text-transform:uppercase;line-height:1.02;font-size:clamp(34px,4.2vw,62px);margin:0 0 20px;text-wrap:balance;letter-spacing:.005em}
+.nw p{max-width:62ch}
+.nw-more{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;border-bottom:1px solid currentColor;padding:6px 0;min-height:44px}
+.nw-more::after{content:"→";transition:transform .25s}.nw-more:hover::after{transform:translateX(4px)}
+.nw .btn.nw-ghost{border:1px solid currentColor;background:transparent;color:inherit;min-height:44px}
+.nw .btn.nw-ghost:hover{background:#fff;color:#000}
+.nw-btns{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.nw a:focus-visible,.nw [tabindex]:focus-visible{outline:2px solid var(--nw-red);outline-offset:4px}
+
+/* ---------- HERO ---------- */
+.nw-hero{position:relative;height:100vh;height:100svh;background:#000;overflow:hidden}
+.nw-stage{position:absolute;inset:0;overflow:hidden}
+.nw-m{position:absolute;inset:0;
+  -webkit-mask-image:url(../assets/news/pud-60-years-logo.png);mask-image:url(../assets/news/pud-60-years-logo.png);
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-size:auto var(--mh,68vh);mask-size:auto var(--mh,68vh);
+  -webkit-mask-position:50% var(--my,16vh);mask-position:50% var(--my,16vh);will-change:mask-size}
+.nw-white{background:#fff}
+.nw-photo{background:#000 url(../assets/news/grand-egyptian-museum-giza.jpg) 45% 50%/cover no-repeat;opacity:0}
+.nw-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 30%,rgba(0,0,0,.25) 55%,rgba(0,0,0,.88));opacity:var(--shade,0)}
+.nw-h1{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:calc(var(--lw,21vh) + 6vw);margin:0;pointer-events:none;
+  font:700 clamp(44px,6.6vw,124px)/.9 var(--serif);text-transform:uppercase;letter-spacing:.005em;color:#f3f3f3}
+.nw-h1 span{display:block;flex:1 1 0;white-space:nowrap}
+.nw-h1 .l{text-align:right}.nw-h1 .r{text-align:left}
+.nw-h1 em{display:block;font-style:normal;color:var(--nw-red);font-size:.72em;line-height:1;margin:0 0 .12em}
+.nw-h1 .r em{margin:.12em 0 0}
+.nw-lede{position:absolute;left:50%;bottom:clamp(54px,9vh,90px);translate:-50% 0;margin:0;text-align:center;color:#bdbdbd;font-size:clamp(15px,1.25vw,18px);width:min(560px,86vw)}
+.nw-cue{position:absolute;left:50%;bottom:18px;translate:-50% 0;margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8c8c8c;display:flex;flex-direction:column;align-items:center;gap:8px}
+.nw-cue::after{content:"";width:1px;height:34px;background:linear-gradient(#f3f3f3,transparent);animation:nwcue 1.8s ease-in-out infinite}
+@keyframes nwcue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.nw-fly img{position:absolute;object-fit:cover;border-radius:3px;opacity:0;box-shadow:0 30px 60px -25px rgba(0,0,0,.9)}
+.nw-fly .f1{left:5vw;top:60vh;width:15vw;aspect-ratio:3/4}
+.nw-fly .f2{left:21vw;top:84vh;width:15vw;aspect-ratio:4/3}
+.nw-fly .f3{left:8vw;top:112vh;width:11vw;aspect-ratio:3/5}
+.nw-fly .f4{right:4vw;top:66vh;width:21vw;aspect-ratio:16/9}
+.nw-fly .f5{right:22vw;top:96vh;width:13vw;aspect-ratio:1}
+.nw-fly .f6{right:6vw;top:120vh;width:16vw;aspect-ratio:4/3}
+.nw-fly .f7{left:24vw;top:140vh;width:13vw;aspect-ratio:3/2}
+.nw-fly .f8{right:26vw;top:150vh;width:11vw;aspect-ratio:1}
+.nw-after{position:absolute;left:0;right:0;bottom:clamp(48px,9vh,90px);padding:0 max(24px,var(--gut));max-width:var(--wrap);margin:0 auto;opacity:0}
+.nw-after .nw-k{color:#fff}
+.nw-big{font:700 clamp(46px,8vw,128px)/.9 var(--serif);text-transform:uppercase;margin:0;max-width:none!important}
+.nw-cap{color:#d3d3d3;font-size:14px;margin:14px 0 0}
+@media(max-width:700px){
+  .nw-h1{flex-direction:column;gap:calc(var(--lh,44vh) + 22px);font-size:clamp(32px,10vw,52px);padding-top:var(--hb,60px)}
+  .nw-h1 span{flex:none;text-align:center!important}
+  .nw-fly .f1{left:3vw;width:30vw}.nw-fly .f4{width:38vw}.nw-fly .f2,.nw-fly .f5,.nw-fly .f6{width:32vw}.nw-fly .f3{width:22vw}.nw-fly .f7{left:4vw;width:34vw}.nw-fly .f8{width:26vw}
+  .nw-lede,.nw-cue{display:none}
+}
+
+/* ---------- INTRO ---------- */
+.nw-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.nw-intro{background:#000;padding:clamp(100px,16vh,190px) 0 clamp(70px,10vh,120px)}
+.nw-say{font:700 clamp(30px,4.6vw,70px)/1.04 var(--serif);text-transform:uppercase;margin:0;max-width:1150px!important}
+.nw-say .w{opacity:.16}
+.nw-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:clamp(60px,10vh,110px);border-top:1px solid var(--nw-line);padding-top:28px}
+.nw-stats b{display:block;font:700 clamp(52px,7vw,110px)/1 var(--serif);font-variant-numeric:tabular-nums;color:#fff}
+.nw-stats div:first-child b{color:var(--nw-red)}
+.nw-stats span{color:var(--nw-mute);font-size:14px}
+@media(max-width:760px){.nw-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- ROUTE ---------- */
+.nw-route{background:#000;padding:0 0 clamp(90px,14vh,150px)}
+.nw-rt{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));position:relative}
+.nw-rt::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--nw-line)}
+.nw-rt::after{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--nw-red);transform-origin:0 50%;transform:scaleX(var(--rt,1))}
+.nw-rt li{position:relative;padding-top:34px}
+.nw-rt li::before{content:"";position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:#000;border:2px solid #f3f3f3;z-index:1}
+.nw-rt li.now::before{background:var(--nw-red);border-color:var(--nw-red);box-shadow:0 0 0 6px rgba(239,66,35,.25)}
+.nw-rt a{display:block;padding-right:12px}
+.nw-rt time{display:block;font-size:13px;color:var(--nw-mute)}
+.nw-rt b{display:block;font:700 clamp(20px,1.9vw,32px)/1 var(--serif);text-transform:uppercase;margin:6px 0 4px;transition:color .25s}
+.nw-rt a:hover b{color:var(--nw-red)}
+.nw-rt span{font-size:13px;color:#bdbdbd}
+@media(max-width:980px){
+  .nw-rt{grid-template-columns:minmax(0,1fr);gap:18px;padding-left:34px}
+  .nw-rt b{font-size:clamp(26px,6vw,36px)}
+  .nw-rt::before,.nw-rt::after{left:7px;right:auto;top:0;bottom:0;width:2px;height:auto;transform-origin:50% 0;transform:scaleY(var(--rt,1))}
+  .nw-rt li{padding-top:0}.nw-rt li::before{left:-34px;top:4px}
+}
+
+/* ---------- CHAPTER INDEX + logo gauge ---------- */
+.nw-idx{position:fixed;right:clamp(10px,1.8vw,28px);top:50%;translate:0 -50%;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:12px;opacity:0;pointer-events:none;transition:opacity .4s;mix-blend-mode:difference;color:#fff}
+.nw-idx.on{opacity:1;pointer-events:auto}
+.nw-gauge{display:block;width:18px;height:58px;margin:0 3px 8px 0;background:rgba(255,255,255,.28);position:relative;-webkit-mask:url(../assets/news/pud-60-years-logo.png) 0 0/100% 100% no-repeat;mask:url(../assets/news/pud-60-years-logo.png) 0 0/100% 100% no-repeat}
+.nw-gauge i{position:absolute;left:0;right:0;top:0;height:100%;background:#fff;transform-origin:top;transform:scaleY(0)}
+.nw-idx a{display:flex;align-items:center;gap:10px;font-size:13px;min-height:30px;color:#fff}
+.nw-idx a span{opacity:0;transform:translateX(6px);transition:.3s;white-space:nowrap}
+.nw-idx a::after{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid currentColor;transition:.3s;margin-right:4px}
+.nw-idx a.act::after{background:currentColor;transform:scale(1.3)}
+.nw-idx a:hover span,.nw-idx a.act span{opacity:1;transform:none}
+@media(max-width:900px){.nw-idx{display:none}}
+
+/* ---------- THE STAGES — one template, every section the same size ---------- */
+.nw-st{background:#000;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:clamp(90px,12vh,130px) 0;border-top:1px solid var(--nw-line);position:relative}
+.nw-st.alt{background:var(--ink3,#161616)}
+.nw-st-g{width:100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-areas:"t p" "b p";column-gap:clamp(32px,5vw,90px);align-items:center}
+.nw-st.flip .nw-st-g{grid-template-columns:minmax(0,6fr) minmax(0,5fr);grid-template-areas:"p t" "p b"}
+.nw-st-t{grid-area:t;align-self:end}
+.nw-st-b{grid-area:b;align-self:start}
+.nw-st-ph{grid-area:p}
+.nw-city{font:700 clamp(58px,8vw,132px)/.84 var(--serif);text-transform:uppercase;margin:0;max-width:100%!important;white-space:nowrap}
+.nw-city span{display:inline-block}
+.nw-st-co{margin:10px 0 0;font-size:14px;color:var(--nw-mute)}
+.nw-st-ev{font:700 clamp(24px,2.2vw,34px)/1.1 var(--serif);text-transform:uppercase;margin:28px 0 16px;color:#fff}
+.nw-st-f{margin:0 0 18px;border-top:1px solid var(--nw-line)}
+.nw-st-f div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--nw-line)}
+.nw-st-f dt{font-size:12px;color:var(--nw-mute);padding-top:2px}
+.nw-st-f dd{margin:0;font-size:15px;line-height:1.4}
+.nw-st-s{color:#bdbdbd;font-size:16px;margin:0 0 20px}
+.nw-cdl{margin:-4px 0 18px;font-size:14px;color:var(--nw-mute)}
+.nw-cdl b{font:700 26px/1 var(--serif);color:var(--nw-red);font-variant-numeric:tabular-nums;margin-left:4px}
+.nw-st-ph{position:relative;margin:0;aspect-ratio:4/3;overflow:hidden;border-radius:3px;background:#0b0b0b}
+.nw-st-ph img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover}
+.nw-st-ph.fit img{top:0;height:100%;object-fit:contain}
+.nw-st-ph.none{display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(20px,3vw,40px);border:1px solid var(--nw-line);background:linear-gradient(135deg,#111,#000)}
+.nw-st-ph.none span{font:700 clamp(34px,4vw,64px)/.95 var(--serif);text-transform:uppercase;color:#fff}
+.nw-st-ph.none small{margin-top:10px;color:var(--nw-red);font-size:14px}
+@media(max-width:860px){
+  .nw-st,.nw-st.flip{min-height:0}
+  .nw-st-g,.nw-st.flip .nw-st-g{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "p" "b"}
+  .nw-st-ph{margin-top:24px}
+  .nw-city{font-size:clamp(52px,16vw,96px)}
+}
+
+/* ---------- "And more" ---------- */
+.nw-rt li.more::before{border-style:dashed;border-color:#8c8c8c}
+.nw-rt li.more b{color:var(--nw-red)}
+.nw-andmore{background:#000;border-top:1px solid var(--nw-line);padding:clamp(60px,10vh,110px) 0}
+.nw-andmore p{margin:0;font:700 clamp(48px,7vw,110px)/1 var(--serif);text-transform:uppercase;color:#f3f3f3;max-width:none!important;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 28px}
+.nw-andmore a{font:600 15px/1.4 var(--sans);text-transform:none;color:var(--nw-red);border-bottom:1px solid var(--nw-red);padding:6px 0}
+
+/* ---------- QUICK ANSWERS (AEO) ---------- */
+.nw-faq{background:var(--ink3,#161616);padding:clamp(90px,14vh,150px) 0}
+.nw-qa{margin-top:30px;border-top:1px solid var(--nw-line);max-width:900px}
+.nw-qa details{border-bottom:1px solid var(--nw-line)}
+.nw-qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:20px 0;min-height:44px}
+.nw-qa summary::-webkit-details-marker{display:none}
+.nw-qa summary::after{content:"+";font:400 28px/1 var(--sans);color:var(--nw-red);transition:transform .25s}
+.nw-qa details[open] summary::after{transform:rotate(45deg)}
+.nw-qa h3{margin:0;font:600 clamp(17px,1.4vw,20px)/1.35 var(--sans);text-transform:none}
+.nw-qa p{margin:0 0 22px;color:#bdbdbd}
+.nw-st-s a,.nw-qa a{color:#fff;border-bottom:1px solid var(--nw-red)}
+
+/* ---------- ALL NEWS ---------- */
+.nw-arc{background:#000;padding:clamp(100px,15vh,170px) 0}
+.nw-rows{list-style:none;margin:30px 0 0;padding:0;border-bottom:1px solid var(--nw-line)}
+.nw-rows a{display:grid;grid-template-columns:220px minmax(0,1fr) 40px;gap:24px;align-items:baseline;padding:28px 0;border-top:1px solid var(--nw-line);transition:padding .3s,color .3s}
+.nw-rows a:hover{padding-left:12px}
+.nw-rows a:hover b{color:var(--nw-red)}
+.nw-rows time{color:var(--nw-mute);font-size:14px}
+.nw-rows b{display:block;font:700 clamp(24px,2.6vw,38px)/1.05 var(--serif);text-transform:uppercase;transition:color .3s}
+.nw-rows i{display:block;font-style:normal;color:var(--nw-mute);margin-top:8px;max-width:70ch}
+.nw-rows em{font-style:normal;font-size:24px;transition:transform .3s}.nw-rows a:hover em{transform:translateX(6px)}
+@media(max-width:700px){.nw-rows a{grid-template-columns:minmax(0,1fr)}.nw-rows em{display:none}}
+
+/* ---------- OUTRO ---------- */
+.nw-out{position:relative;background:#000;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(16px,4vw,60px);padding:120px var(--gut) 140px;overflow:hidden}
+.nw .nw-out-logo{height:min(64vh,560px);width:auto}
+.nw-y{font:700 clamp(50px,10vw,170px)/.9 var(--serif);color:#f3f3f3}
+.nw-y.l{text-align:right}
+.nw-out-t{position:absolute;left:0;right:0;bottom:50px;text-align:center;margin:0 auto;color:#bdbdbd;padding:0 var(--gut)}
+.nw-out-t a{color:#fff;border-bottom:1px solid var(--nw-red);margin-left:6px}
+@media(max-width:600px){.nw-out{grid-template-columns:1fr;justify-items:center;text-align:center}.nw-y.l{text-align:center}.nw .nw-out-logo{height:46vh}}
+
+/* ---------- no-motion / no-script fallbacks ---------- */
+.nw-static .nw-photo{opacity:1}
+.nw-static .nw-white{opacity:0}
+.nw-static .nw-say .w{opacity:1}
+.nw-static .nw-kz-f{clip-path:none}
+@media (prefers-reduced-motion:reduce){.nw *,.nw *::before,.nw *::after{animation:none!important;transition:none!important}}

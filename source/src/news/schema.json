@@ -1,0 +1,365 @@
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": "https://www.pudconsultants.com/news.html#page",
+  "url": "https://www.pudconsultants.com/news.html",
+  "name": "News and Events | PUD Consultants",
+  "description": "News and events from PUD Consultants: Prof. Dr. Amr Attia chairs SHARE Egypt 2026 at the Grand Egyptian Museum, after talks in Almaty, Tbilisi and Jeddah.",
+  "inLanguage": "en",
+  "isPartOf": {
+   "@id": "https://www.pudconsultants.com/#site"
+  },
+  "about": {
+   "@id": "https://www.pudconsultants.com/#org"
+  },
+  "publisher": {
+   "@id": "https://www.pudconsultants.com/#org"
+  },
+  "dateModified": "2026-12-09",
+  "mainEntity": {
+   "@type": "ItemList",
+   "name": "Prof. Dr. Amr Attia on international stages",
+   "itemListOrder": "https://schema.org/ItemListOrderDescending",
+   "numberOfItems": 9,
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "item": {
+      "@type": "Event",
+      "@id": "https://www.pudconsultants.com/news.html#giza",
+      "name": "SHARE Egypt 2026, International Forum for Architecture and Urbanism",
+      "startDate": "2026-12-13",
+      "endDate": "2026-12-14",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "location": {
+       "@type": "Place",
+       "name": "Grand Egyptian Museum (GEM)",
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Giza",
+        "addressCountry": "EG"
+       }
+      },
+      "organizer": {
+       "@type": "Organization",
+       "name": "SHARE Architects",
+       "url": "https://share-architects.com/"
+      },
+      "performer": {
+       "@id": "https://www.pudconsultants.com/amr-attia.html#amr-attia"
+      },
+      "image": "https://www.pudconsultants.com/assets/news/grand-egyptian-museum-giza.jpg",
+      "description": "The first SHARE forum in Africa. Prof. Dr. Amr Attia, CEO of PUD Consultants, is Board Chairman and joins the Master Debate “Shaping Egypt’s Horizons: Decades of Excellence in Urban Development”.",
+      "url": "https://www.pudconsultants.com/news.html#giza"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "item": {
+      "@type": "Event",
+      "@id": "https://www.pudconsultants.com/news.html#almaty",
+      "name": "SHARE Kazakhstan 2026, International Architecture and Urbanism Forum",
+      "startDate": "2026-11-24",
+      "endDate": "2026-11-25",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "location": {
+       "@type": "Place",
+       "name": "Akimat Conference Hall and InterContinental Almaty",
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Almaty",
+        "addressCountry": "KZ"
+       }
+      },
+      "organizer": {
+       "@type": "Organization",
+       "name": "SHARE Architects",
+       "url": "https://share-architects.com/"
+      },
+      "performer": {
+       "@id": "https://www.pudconsultants.com/amr-attia.html#amr-attia"
+      },
+      "image": "https://www.pudconsultants.com/assets/news/share-kazakhstan-2026-master-debate.jpg",
+      "description": "Prof. Dr. Amr Attia was an international panellist in the Master Debate “High-rise buildings in Almaty: opportunities, constraints and perspectives”.",
+      "url": "https://www.pudconsultants.com/news.html#almaty"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "item": {
+      "@type": "Event",
+      "@id": "https://www.pudconsultants.com/news.html#tbilisi",
+      "name": "SHARE Georgia 2026, International Architecture and Technology Forum",
+      "startDate": "2026-09-22",
+      "endDate": "2026-09-22",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "location": {
+       "@type": "Place",
+       "name": "Pullman Tbilisi Axis Towers",
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Tbilisi",
+        "addressCountry": "GE"
+       }
+      },
+      "organizer": {
+       "@type": "Organization",
+       "name": "SHARE Architects",
+       "url": "https://share-architects.com/"
+      },
+      "performer": {
+       "@id": "https://www.pudconsultants.com/amr-attia.html#amr-attia"
+      },
+      "image": "https://www.pudconsultants.com/assets/news/share-georgia-2026-keynote.jpg",
+      "description": "Keynote by Prof. Dr. Amr Attia: “Making a New Capital City Work”.",
+      "url": "https://www.pudconsultants.com/news.html#tbilisi"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "item": {
+      "@type": "Event",
+      "@id": "https://www.pudconsultants.com/news.html#istanbul",
+      "name": "SHARE X Istanbul 2026, International Conference for Advanced Architecture",
+      "startDate": "2026-03-31",
+      "endDate": "2026-03-31",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "location": {
+       "@type": "Place",
+       "name": "Marriott Hotel Şişli",
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Istanbul",
+        "addressCountry": "TR"
+       }
+      },
+      "organizer": {
+       "@type": "Organization",
+       "name": "SHARE Architects",
+       "url": "https://share-architects.com/"
+      },
+      "performer": {
+       "@id": "https://www.pudconsultants.com/amr-attia.html#amr-attia"
+      },
+      "image": "https://www.pudconsultants.com/assets/news/share-x-istanbul-2026-speakers.jpg",
+      "description": "Prof. Dr. Amr Attia spoke at the International Conference for Advanced Architecture.",
+      "url": "https://www.pudconsultants.com/news.html#istanbul"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "item": {
+      "@type": "Event",
+      "@id": "https://www.pudconsultants.com/news.html#jeddah",
+      "name": "SHARE Jeddah 2025, International Architecture Forum",
+      "startDate": "2025-12-08",
+      "endDate": "2025-12-08",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "location": {
+       "@type": "Place",
+       "name": "Jeddah Chamber of Commerce & Industry",
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Jeddah",
+        "addressCountry": "SA"
+       }
+      },
+      "organizer": {
+       "@type": "Organization",
+       "name": "SHARE Architects",
+       "url": "https://share-architects.com/"
+      },
+      "performer": {
+       "@id": "https://www.pudconsultants.com/amr-attia.html#amr-attia"
+      },
+      "image": "https://www.pudconsultants.com/assets/news/share-jeddah-2025-najran.jpg",
+      "description": "The first SHARE forum in Saudi Arabia. Prof. Dr. Amr Attia presented “Future Architecture”.",
+      "url": "https://www.pudconsultants.com/news.html#jeddah"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 6,
+     "item": {
+      "@type": "Event",
+      "@id": "https://www.pudconsultants.com/news.html#cairo",
+      "name": "Tourism Master Plan at the Giza Pyramids, Salon El Shams",
+      "startDate": "2025-11-15",
+      "endDate": "2025-11-15",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "location": {
+       "@type": "Place",
+       "name": "Faculty of Engineering, Ain Shams University",
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Cairo",
+        "addressCountry": "EG"
+       }
+      },
+      "organizer": {
+       "@type": "CollegeOrUniversity",
+       "name": "Ain Shams University"
+      },
+      "performer": {
+       "@id": "https://www.pudconsultants.com/amr-attia.html#amr-attia"
+      },
+      "image": "https://www.pudconsultants.com/assets/news/ain-shams-salon-2025-panel.jpg",
+      "description": "Panel on a master plan framework for the Giza Pyramids, with Prof. Fekri A. Hassan and Prof. Dalila ElKerdany.",
+      "url": "https://www.pudconsultants.com/news.html#cairo",
+      "about": {
+       "@id": "https://www.pudconsultants.com/projects/pyramids-plateau-destination-master-plan.html"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 7,
+     "item": {
+      "@type": "Event",
+      "@id": "https://www.pudconsultants.com/news.html#bucharest",
+      "name": "SHARE Romania 2025, International Architecture and Technology Forum",
+      "startDate": "2025-11-11",
+      "endDate": "2025-11-12",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "location": {
+       "@type": "Place",
+       "name": "Radisson Blu Hotel, Bucharest",
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bucharest",
+        "addressCountry": "RO"
+       }
+      },
+      "organizer": {
+       "@type": "Organization",
+       "name": "SHARE Architects",
+       "url": "https://share-architects.com/"
+      },
+      "performer": {
+       "@id": "https://www.pudconsultants.com/amr-attia.html#amr-attia"
+      },
+      "image": "https://www.pudconsultants.com/assets/news/share-romania-2025-card.jpg",
+      "description": "Prof. Dr. Amr Attia spoke at the 150th SHARE edition.",
+      "url": "https://www.pudconsultants.com/news.html#bucharest"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 8,
+     "item": {
+      "@type": "Event",
+      "@id": "https://www.pudconsultants.com/news.html#riyadh",
+      "name": "Cityscape Global 2024: The Future of Living",
+      "startDate": "2024-11-11",
+      "endDate": "2024-11-14",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "location": {
+       "@type": "Place",
+       "name": "Riyadh Exhibition and Convention Center, Malham",
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Riyadh",
+        "addressCountry": "SA"
+       }
+      },
+      "organizer": {
+       "@type": "Organization",
+       "name": "Tahaluf"
+      },
+      "performer": {
+       "@id": "https://www.pudconsultants.com/amr-attia.html#amr-attia"
+      },
+      "image": "https://www.pudconsultants.com/assets/news/cityscape-global-2024-card.jpg",
+      "description": "Prof. Dr. Amr Attia spoke at Cityscape Global 2024 for PUD Consultants.",
+      "url": "https://www.pudconsultants.com/news.html#riyadh"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 9,
+     "item": {
+      "@type": "Event",
+      "@id": "https://www.pudconsultants.com/news.html#somabay",
+      "name": "Narrative PR Summit 2023: Egypt Forever Forward",
+      "startDate": "2023-10-09",
+      "endDate": "2023-10-09",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "location": {
+       "@type": "Place",
+       "name": "Somabay",
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Red Sea",
+        "addressCountry": "EG"
+       }
+      },
+      "organizer": {
+       "@type": "Organization",
+       "name": "Narrative PR Summit"
+      },
+      "performer": {
+       "@id": "https://www.pudconsultants.com/amr-attia.html#amr-attia"
+      },
+      "image": "https://www.pudconsultants.com/assets/news/narrative-summit-2023-stage.jpg",
+      "description": "Prof. Dr. Amr Attia moderated the panel on Nation Branding and Regional Integration.",
+      "url": "https://www.pudconsultants.com/news.html#somabay"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://www.pudconsultants.com/news.html#faq",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Who is the Board Chairman of SHARE Egypt 2026?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Prof. Dr. Amr Attia, CEO and Principal of PUD Consultants, is Board Chairman of SHARE Egypt 2026, the first SHARE forum in Africa."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "When and where is SHARE Egypt 2026?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "SHARE Egypt 2026 takes place on 13 and 14 December 2026 at the Grand Egyptian Museum (GEM) in Giza, Cairo."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "What did Amr Attia speak about at SHARE Georgia 2026?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "In the keynote plenary on 22 September 2026 in Tbilisi, Prof. Dr. Amr Attia spoke on “Making a New Capital City Work”, drawing on PUD’s work on the New Capital of Egypt and Somou Boulevard."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "What was the SHARE Kazakhstan 2026 Master Debate about?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "The Master Debate on 24 November 2026 in Almaty discussed high-rise buildings in Almaty: opportunities, constraints and perspectives. Prof. Dr. Amr Attia joined as an international panellist."
+    }
+   }
+  ]
+ }
+]
