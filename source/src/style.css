@@ -57,6 +57,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .scrollcue{position:absolute;left:50%;bottom:16px;z-index:3;width:1px;height:46px;background:linear-gradient(var(--cyan),transparent);animation:cue 2.2s infinite}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
+/* 60-year film */
+.film60{background:var(--ink);padding:clamp(64px,9vw,130px) 0}
+.film60-head{display:grid;gap:18px;margin-bottom:clamp(28px,4vw,48px)}
+.film60-v{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:10px}
+
 /* marquee of logos */
 .logos-strip{background:var(--ink);border-block:1px solid var(--line);padding:26px 0;overflow:hidden}
 .logos-strip .track{display:flex;gap:56px;width:max-content;animation:slide 60s linear infinite;align-items:center}

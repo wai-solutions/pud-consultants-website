@@ -484,6 +484,8 @@ def legacy_section():
             '<p class="row" data-r="0.3"><a class="btn red" href="contact.html">Talk to us</a> <a class="btn ghost" href="60-years.html">Read the story</a></p></div></section>')
 
 
+FILM60 = '<section class="film60" id="film" aria-labelledby="film60-h"><div class="wrap"><div class="film60-head"><p class="kicker mono" data-r>1966 to 2026</p><h2 class="h-l" id="film60-h" data-r="0.1">Celebrating <em>60 years.</em></h2><p class="p-l" data-r="0.2">The story of PUD Consultants, six decades of planning cities and destinations.</p></div><video class="film60-v" controls playsinline preload="none" poster="assets/film/pud-60-years.jpg" width="1920" height="1080"><source src="assets/film/pud-60-years.mp4" type="video/mp4"></video></div></section>'
+
 def home():
     strip = [p for p in PART if has_logo(p)]
     TOP = ['watg', 'aecom', 'rcu', 'pif', 'rcmc', 'nuca', 'saudi-aramco', 'kidana', 'dar-al-handasah', 'gillespies', 'momrah', 'hok']
@@ -544,7 +546,7 @@ def home():
         '<p style="margin-top:8px" data-r="0.3"><a class="btn red" href="amr-attia.html">Read his profile</a></p></div></div>'
         '<h3 class="h-m" style="margin-top:56px" data-r>Selected work</h3><div class="pgrid amrwork" data-r="0.1">%s</div></div></section>') % (amr_photo(), E(AMR_HEADLINE), stat_tiles(AMR_TILES), amr_work('', 3))
     film = ''
-    body = hero_html + marq + featsec + services_immersive() + depth_story() + approach_section() + decades_section() + founder_section() + leader_section() + teaser + sustain_section() + partners + legacy_section()  + film
+    body = hero_html + FILM60 + marq + featsec + services_immersive() + depth_story() + approach_section() + decades_section() + founder_section() + leader_section() + teaser + sustain_section() + partners + legacy_section()  + film
     return page('index.html', 'PUD Consultants | Urban Planning and Master Planning since 1966', body,
                 'PUD Consultants plans cities, destinations and campuses. Founded in Cairo in 1966, with work across the region. Offices in Cairo, Riyadh and Dubai.', 'index.html',
                 schema=[dict(ORG, **{'@context': 'https://schema.org'}), WEB], head_extra='<link rel="preload" as="image" href="assets/founder/hero.jpg" fetchpriority="high">')
