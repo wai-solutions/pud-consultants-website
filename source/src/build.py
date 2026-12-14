@@ -553,7 +553,7 @@ def home():
 
 def story():
     body = '<section class="page-h"><div class="wrap"><p class="kicker mono">1966 to 2026</p><h1 class="h-xl" style="max-width:16ch">Two generations, six decades, <em>one practice.</em></h1><p class="lede">PUD has planned from Cairo since 1966. <a href="abdallah-attia.html">Prof. Dr. Abdallah Attia</a> founded it; <a href="amr-attia.html">Prof. Dr. Amr Attia</a> leads it today.</p></div></section>'
-    body += FILM60
+    body += re.sub(r'<div class="film60-head">.*?</div>(?=<div class="film60-box">)', '', FILM60).replace('class="film60" id="film" aria-labelledby="film60-h"', 'class="film60 film60-bare" id="film" aria-label="The 60 years film"')
     for d in DECADES:
         th = ''.join(card(p, '') for p in decade_projects(d, 4))
         beats = ''.join('<li><b>%s</b>%s</li>' % (a, E(b)) for a, b in d['beats'])

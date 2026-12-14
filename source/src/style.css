@@ -70,6 +70,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media(max-width:700px){.film60-ic{width:58px;height:58px;box-shadow:0 0 0 5px rgba(0,0,0,.35)}.film60-ic svg{width:26px;height:26px}.film60-sound{gap:6px}.film60-lb{font-size:11px}}
 .film60-sound[hidden]{display:none}
 
+.film60-bare{padding-top:0;padding-bottom:clamp(48px,6vw,90px)}
+
 /* marquee of logos */
 .logos-strip{background:var(--ink);border-block:1px solid var(--line);padding:26px 0;overflow:hidden}
 .logos-strip .track{display:flex;gap:56px;width:max-content;animation:slide 60s linear infinite;align-items:center}
