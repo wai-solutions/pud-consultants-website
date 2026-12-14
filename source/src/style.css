@@ -62,6 +62,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .film60-head{display:grid;gap:18px;margin-bottom:clamp(28px,4vw,48px)}
 .film60-v{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:10px}
 
+.film60-box{position:relative}
+.film60-sound{position:absolute;top:14px;right:14px;z-index:2;border:0;border-radius:999px;padding:12px 20px;background:var(--red);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.film60-sound[hidden]{display:none}
+
 /* marquee of logos */
 .logos-strip{background:var(--ink);border-block:1px solid var(--line);padding:26px 0;overflow:hidden}
 .logos-strip .track{display:flex;gap:56px;width:max-content;animation:slide 60s linear infinite;align-items:center}

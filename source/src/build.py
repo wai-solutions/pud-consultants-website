@@ -484,7 +484,7 @@ def legacy_section():
             '<p class="row" data-r="0.3"><a class="btn red" href="contact.html">Talk to us</a> <a class="btn ghost" href="60-years.html">Read the story</a></p></div></section>')
 
 
-FILM60 = '<section class="film60" id="film" aria-labelledby="film60-h"><div class="wrap"><div class="film60-head"><p class="kicker mono" data-r>1966 to 2026</p><h2 class="h-l" id="film60-h" data-r="0.1">Celebrating <em>60 years.</em></h2><p class="p-l" data-r="0.2">The story of PUD Consultants, six decades of planning cities and destinations.</p></div><video class="film60-v" controls playsinline preload="none" poster="assets/film/pud-60-years.jpg" width="1280" height="720"><source src="assets/film/pud-60-years-720.mp4" type="video/mp4"></video></div></section>'
+FILM60 = '<section class="film60" id="film" aria-labelledby="film60-h"><div class="wrap"><div class="film60-head"><p class="kicker mono" data-r>1966 to 2026</p><h2 class="h-l" id="film60-h" data-r="0.1">Celebrating <em>60 years.</em></h2><p class="p-l" data-r="0.2">The story of PUD Consultants, six decades of planning cities and destinations.</p></div><div class="film60-box"><video class="film60-v" controls muted playsinline preload="metadata" poster="assets/film/pud-60-years-poster.jpg" width="1920" height="1080"><source src="assets/film/pud-60-years-1080.mp4" type="video/mp4"></video><button class="film60-sound" type="button">Play with sound</button></div></div><script src="assets/film/film60.js" defer></script></section>'
 
 def home():
     strip = [p for p in PART if has_logo(p)]
