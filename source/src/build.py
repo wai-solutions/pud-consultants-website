@@ -553,6 +553,7 @@ def home():
 
 def story():
     body = '<section class="page-h"><div class="wrap"><p class="kicker mono">1966 to 2026</p><h1 class="h-xl" style="max-width:16ch">Two generations, six decades, <em>one practice.</em></h1><p class="lede">PUD has planned from Cairo since 1966. <a href="abdallah-attia.html">Prof. Dr. Abdallah Attia</a> founded it; <a href="amr-attia.html">Prof. Dr. Amr Attia</a> leads it today.</p></div></section>'
+    body += FILM60
     for d in DECADES:
         th = ''.join(card(p, '') for p in decade_projects(d, 4))
         beats = ''.join('<li><b>%s</b>%s</li>' % (a, E(b)) for a, b in d['beats'])
