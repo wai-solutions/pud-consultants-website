@@ -77,7 +77,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .film60-v{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:10px}
 
 .film60-box{position:relative}
-.film60-sound{position:absolute;top:14px;right:14px;z-index:2;border:0;border-radius:999px;padding:12px 20px;background:var(--red);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.film60-sound{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;border:0;padding:0;background:none;color:#fff;font:inherit;cursor:pointer}
+.film60-ic{display:grid;place-items:center;width:78px;height:78px;border-radius:50%;background:var(--red);box-shadow:0 0 0 8px rgba(0,0,0,.35),0 8px 30px rgba(0,0,0,.5);transition:transform .2s}
+.film60-sound:hover .film60-ic{transform:scale(1.08)}
+.film60-lb{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.65);white-space:nowrap}
+@media(max-width:700px){.film60-ic{width:58px;height:58px;box-shadow:0 0 0 5px rgba(0,0,0,.35)}.film60-ic svg{width:26px;height:26px}.film60-sound{gap:6px}.film60-lb{font-size:11px}}
 .film60-sound[hidden]{display:none}
 
 /* marquee of logos */
