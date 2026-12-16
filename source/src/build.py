@@ -486,6 +486,46 @@ def legacy_section():
 
 FILM60 = '<section class="film60" id="film" aria-labelledby="film60-h"><div class="wrap"><div class="film60-head"><p class="kicker mono" data-r>1966 to 2026</p><h2 class="h-l" id="film60-h" data-r="0.1">Celebrating <em>60 years.</em></h2><p class="p-l" data-r="0.2">The story of PUD Consultants, six decades of planning cities and destinations.</p></div><div class="film60-box"><video class="film60-v" controls muted playsinline preload="metadata" poster="assets/film/pud-60-years-poster.jpg" width="1920" height="1080"><source src="assets/film/pud-60-years-720-v2.mp4" type="video/mp4" media="(max-width:900px)"><source src="assets/film/pud-60-years-1080-v2.mp4" type="video/mp4"></video><button class="film60-sound" type="button"><span class="film60-ic"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></span><span class="film60-lb">Play with sound</span></button></div></div><script src="assets/film/film60.js?v=4" defer></script></section>'
 
+AR_HEAD = {  # headlines as published
+ '255071': 'عمرو عطية: القاهرة تستضيف حدثا معماريا يفتح آفاقا جديدة للتعاون الدولي',
+ '255075': 'نائب محافظ الجيزة تستعرض مشروع إحياء نزلة السمان خلال منتدى "شير إيجيبت 2026"',
+ '255069': 'لأول مرة في إفريقيا... انطلاق منتدى لـ"SHARE Architects" من القاهرة',
+}
+NEWS_THUMB = {
+ '255071': 'assets/news/share-egypt-2026-red-carpet.jpg', '255075': 'assets/news/grand-egyptian-museum-giza-960.webp', '255069': 'assets/news/share-egypt-2026-organizing-committee.jpg',
+ 'giza': 'assets/news/grand-egyptian-museum-hall.jpg', 'almaty': 'assets/news/share-kazakhstan-2026-master-debate-480.webp',
+ 'tbilisi': 'assets/news/share-georgia-2026-keynote-480.webp', 'istanbul': 'assets/news/share-x-istanbul-2026-speakers-480.webp',
+ '60-years': 'assets/founder/hero.jpg', 'jeddah': 'assets/news/share-jeddah-2025-keynote-480.webp',
+ 'cairo': 'assets/news/ain-shams-salon-2025-panel-480.webp', 'bucharest': 'assets/news/share-romania-2025-card-480.webp',
+ 'jabal-thabeer-park': 'assets/stills/jabal-thabeer-ksa_t.jpg', 'riyadh': 'assets/news/cityscape-global-2024-card-480.webp',
+ 'somabay': 'assets/news/narrative-summit-2023-stage-480.webp',
+}
+def news_key(l):
+    return l.split('#')[-1] if '#' in l else l.rsplit('/', 1)[-1].rsplit('.', 1)[0]
+
+def news_img(l):
+    k = news_key(l)
+    own = 'assets/news/ahram-%s.jpg' % k  # the article's own photo, used as soon as the file is added
+    return own if ex(own) else NEWS_THUMB.get(k, 'assets/news/grand-egyptian-museum-giza-480.webp')
+
+def home_news():
+    cards, thumbs = '', ''
+    for i, (d, t, x, u, l) in enumerate(NEWS):
+        out = ' target="_blank" rel="noopener"' if l.startswith('http') else ''
+        src = 'Al-Ahram &middot; ' if i < 3 else ''
+        meta = '<span class="hn-meta">%s<time datetime="%s">%s</time></span>' % (src, NEWS_ISO.get(d, d), E(d))
+        img = '<span class="hn-img"><img src="%s" alt="" loading="lazy"></span>' % news_img(l)
+        if i < 3:
+            cards += ('<a class="hn-card%s" href="%s"%s data-r>%s<span class="hn-txt">%s<b>%s</b><span class="hn-ar" lang="ar" dir="rtl">%s</span></span></a>'
+                      ) % (' lead' if i == 0 else '', l, out, img, meta, E(t), E(AR_HEAD[news_key(l)]))
+        if i:  # the lead is always the big card; cards 2 and 3 join the slider on phones
+            thumbs += '<li%s><a href="%s"%s>%s%s<b>%s</b></a></li>' % (' class="hn-m"' if i < 3 else '', l, out, img, meta, E(t))
+    return ('<section class="hnews" id="latest-news" aria-labelledby="hnews-h"><div class="wrap"><p class="kicker mono" data-r>Latest news</p>'
+            '<h2 class="h-l" id="hnews-h" data-r="0.1">News and <em>events.</em></h2><div class="hn-cards">%s</div>'
+            '<div class="hn-bar"><span class="hn-label mono">More news</span><span class="hn-arrows">'
+            '<button type="button" data-hn="-1" aria-label="Previous news">&larr;</button><button type="button" data-hn="1" aria-label="Next news">&rarr;</button></span></div>'
+            '<ul class="hn-track">%s</ul><p class="hn-all"><a class="btn ghost" href="news.html">All news and events</a></p></div></section>') % (cards, thumbs)
+
 def home():
     strip = [p for p in PART if has_logo(p)]
     TOP = ['watg', 'aecom', 'rcu', 'pif', 'rcmc', 'nuca', 'saudi-aramco', 'kidana', 'dar-al-handasah', 'gillespies', 'momrah', 'hok']
@@ -546,7 +586,7 @@ def home():
         '<p style="margin-top:8px" data-r="0.3"><a class="btn red" href="amr-attia.html">Read his profile</a></p></div></div>'
         '<h3 class="h-m" style="margin-top:56px" data-r>Selected work</h3><div class="pgrid amrwork" data-r="0.1">%s</div></div></section>') % (amr_photo(), E(AMR_HEADLINE), stat_tiles(AMR_TILES), amr_work('', 3))
     film = ''
-    body = hero_html + FILM60 + marq + featsec + services_immersive() + depth_story() + approach_section() + decades_section() + founder_section() + leader_section() + teaser + sustain_section() + partners + legacy_section()  + film
+    body = hero_html + FILM60 + marq + featsec + services_immersive() + home_news() + depth_story() + approach_section() + decades_section() + founder_section() + leader_section() + teaser + sustain_section() + partners + legacy_section()  + film
     return page('index.html', 'PUD Consultants | Urban Planning and Master Planning since 1966', body,
                 'PUD Consultants plans cities, destinations and campuses. Founded in Cairo in 1966, with work across the region. Offices in Cairo, Riyadh and Dubai.', 'index.html',
                 schema=[dict(ORG, **{'@context': 'https://schema.org'}), WEB], head_extra='<link rel="preload" as="image" href="assets/founder/hero.jpg" fetchpriority="high">')
@@ -761,6 +801,9 @@ def simple_page(path, kicker, h1, lede, inner, title, desc, schema_extra=None):
     return page(path, title, body, desc, '', schema=[crumbs([('Home', ''), (kicker, path)])] + (schema_extra or []))
 
 NEWS = [  # G11: dated items, newest first, each with its public source. NEWS[:3] also feeds the home page.
+ ('13 December 2026', 'Amr Attia: Cairo hosts an architecture event that opens new doors for international cooperation', 'Al-Ahram, in Arabic.', None, 'https://style.ahram.org.eg/News/255071.aspx'),
+ ('13 December 2026', 'Giza\u2019s Deputy Governor presents the Nazlet El-Samman revival project at SHARE Egypt 2026', 'Al-Ahram, in Arabic.', None, 'https://style.ahram.org.eg/News/255075.aspx'),
+ ('13 December 2026', 'A first for Africa: SHARE Architects forum opens in Cairo', 'Al-Ahram, in Arabic.', None, 'https://style.ahram.org.eg/News/255069.aspx'),
  ('13 and 14 December 2026', 'SHARE Egypt 2026 at the Grand Egyptian Museum', 'Prof. Dr. Amr Attia is Board Chairman of SHARE Egypt, the first SHARE forum in Africa.', 'https://shareegypt2026forum.sched.com', 'news.html#giza'),
  ('24 and 25 November 2026', 'SHARE Kazakhstan 2026, Almaty', 'Master Debate on high-rise buildings on 24 November, and a talk on Day 2.', 'https://sharekazakshtan2026forum.sched.com/speaker/amr.attia', 'news.html#almaty'),
  ('22 September 2026', 'SHARE Georgia 2026, Tbilisi', 'Keynote: Making a New Capital City Work.', None, 'news.html#tbilisi'),
@@ -773,7 +816,7 @@ NEWS = [  # G11: dated items, newest first, each with its public source. NEWS[:3
  ('11 to 14 November 2024', 'Cityscape Global 2024, Riyadh', 'Prof. Dr. Amr Attia speaks at The Future of Living.', None, 'news.html#riyadh'),
  ('9 October 2023', 'Narrative PR Summit 2023, Soma Bay', 'Prof. Dr. Amr Attia moderates the panel on Nation Branding & Regional Integration.', None, 'news.html#somabay'),
 ]
-NEWS_ISO = {'13 and 14 December 2026': '2026-12-13', '24 and 25 November 2026': '2026-11-24', '22 September 2026': '2026-09-22', '31 March 2026': '2026-03-31', '2026': '2026', '8 December 2025': '2025-12-08', '15 November 2025': '2025-11-15', '11 and 12 November 2025': '2025-11-11', '2025': '2025', '11 to 14 November 2024': '2024-11-11', '9 October 2023': '2023-10-09'}
+NEWS_ISO = {'13 December 2026': '2026-12-13', '13 and 14 December 2026': '2026-12-13', '24 and 25 November 2026': '2026-11-24', '22 September 2026': '2026-09-22', '31 March 2026': '2026-03-31', '2026': '2026', '8 December 2025': '2025-12-08', '15 November 2025': '2025-11-15', '11 and 12 November 2025': '2025-11-11', '2025': '2025', '11 to 14 November 2024': '2024-11-11', '9 October 2023': '2023-10-09'}
 def news_page():
     # Immersive scroll page (Dec 2026). Body, styles, motion and structured data live in src/news/.
     rows = ''.join('<li><a href="%s"><time datetime="%s">%s</time><span><b>%s</b><i>%s</i></span><em>&rarr;</em></a></li>' % (l.replace('news.html#', '#'), NEWS_ISO.get(d, d), E(d), E(t), E(x)) for d, t, x, u, l in NEWS)

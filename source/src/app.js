@@ -336,3 +336,6 @@ const FORM_TO='inas.bakeer@wai-s.com';
       }).catch(function () {});
   } catch (e) {}
 })();
+
+// home news slider arrows
+document.querySelectorAll('[data-hn]').forEach(b=>b.addEventListener('click',()=>{const t=document.querySelector('.hn-track');if(t)t.scrollBy({left:+b.dataset.hn*t.clientWidth*.75,behavior:'smooth'})}));
